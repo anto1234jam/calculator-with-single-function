@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./calculator.css">
+</head>
+
+<body>
+    <div class="calculator">
+        <div class="box">
+            <input type="text" class="value" id="item">
+        </div>
+        <div class="button">
+            <button class="digit" onclick="int('7','item')">7</button>
+            <button class="digit" onclick="int('8','item')">8</button>
+            <button class="digit" onclick="int('9','item')">9</button>
+            <button class="sign" onclick="int('/','item')">/</button>
+            <button class="digit" onclick="int('4','item')">4</button>
+            <button class="digit" onclick="int('5','item')">5</button>
+            <button class="digit" onclick="int('6','item')">6</button>
+            <button class="sign" onclick="int('*','item')">*</button>
+            <button class="digit" onclick="int('1','item')">1</button>
+            <button class="digit" onclick="int('2','item')">2</button>
+            <button class="digit" onclick="int('3','item')">3</button>
+            <button class="sign" onclick="int('-','item')">-</button>
+            <button class="digit" onclick="int('0','item')">0</button>
+            <button class="digit">.</button>
+            <button class="equal" onclick="perform('item')">=</button>
+            <button class="sign" onclick="int('+','item')">+</button>
+        </div>
+    </div>
+    <section class="partnew">
+        <div class="calculator">
+            <div class="input">
+                <input type="text" id="arithmetic" class="inputbox">
+                <input type="text" id="result" class="inputbox">
+            </div>
+            <div class="button">
+                <button class="digit" onclick="int('7','arithmetic')">7</button>
+                <button class="digit" onclick="int('8','arithmetic')">8</button>
+                <button class="digit" onclick="int('9','arithmetic')">9</button>
+                <button class="sign" onclick="int('/','arithmetic')">/</button>
+                <button class="digit" onclick="int('4','arithmetic')">4</button>
+                <button class="digit" onclick="int('5','arithmetic')">5</button>
+                <button class="digit" onclick="int('6','arithmetic')">6</button>
+                <button class="sign" onclick="int('*','arithmetic')">*</button>
+                <button class="digit" onclick="int('1','arithmetic')">1</button>
+                <button class="digit" onclick="int('2','arithmetic')">2</button>
+                <button class="digit" onclick="int('3','arithmetic')">3</button>
+                <button class="sign" onclick="int('-','arithmetic')">-</button>
+                <button class="digit" onclick="int('0','arithmetic')">0</button>
+                <button class="digit">.</button>
+                <button class="equal" onclick="perform('arithmetic','result')">=</button>
+                <button class="sign" onclick="int('+','arithmetic')">+</button>
+            </div>
+        </div>
+    </section>
+    <section class="partnew">
+        <div class="calculatornew">
+            <div class="input">
+                <input type="number" id="enter" class="inputbox">
+                <input type="text" id="operator" class="inputbox">
+                <input type="text" id="display" class="inputbox">
+            </div>
+            <div class="button">
+                <button class="digit" onclick="val('7','enter')">7</button>
+                <button class="digit" onclick="val('8','enter')">8</button>
+                <button class="digit" onclick="val('9','enter')">9</button>
+                <button class="sign" onclick="sym('/','operator')">/</button>
+                <button class="digit" onclick="val('4','enter')">4</button>
+                <button class="digit" onclick="val('5','enter')">5</button>
+                <button class="digit" onclick="val('6','enter')">6</button>
+                <button class="sign" onclick="sym('*','operator')">*</button>
+                <button class="digit" onclick="val('1','enter')">1</button>
+                <button class="digit" onclick="val('2','enter')">2</button>
+                <button class="digit" onclick="val('3','enter')">3</button>
+                <button class="sign" onclick="sym('-','operator')">-</button>
+                <button class="digit" onclick="val('0','enter')">0</button>
+                <button class="digit">.</button>
+                <button class="equal" onclick="perform('enter','display')">=</button>
+                <button class="sign" onclick="sym('+','operator')">+</button>
+            </div>
+        </div>
+    </section>
+    <section class="partnew">
+        <div class="calculatornew">
+            <div class="input">
+                <input type="number" id="number1" class="inputbox">
+                <input type="text" id="sign1" class="inputbox">
+                <input type="number" id="number2" class="inputbox">
+                <input type="text" id="finalresult" class="inputbox">
+            </div>
+            <div class="button">
+                <button class="digit" onclick="ints('7','number1')">7</button>
+                <button class="digit" onclick="ints('8','number1')">8</button>
+                <button class="digit" onclick="ints('9','number1')">9</button>
+                <button class="sign" onclick="int('/','sign1')">/</button>
+                <button class="digit" onclick="ints('4','number1')">4</button>
+                <button class="digit" onclick="ints('5','number1')">5</button>
+                <button class="digit" onclick="ints('6','number1')">6</button>
+                <button class="sign" onclick="int('*','sign1')">*</button>
+                <button class="digit" onclick="ints('1','number1')">1</button>
+                <button class="digit" onclick="ints('2','number1')">2</button>
+                <button class="digit" onclick="ints('3','number1')">3</button>
+                <button class="sign" onclick="int('-','sign1')">-</button>
+                <button class="digit" onclick="ints('0','number1')">0</button>
+                <button class="digit">.</button>
+                <button class="equal" onclick="perform('number1','finalresult')">=</button>
+                <button class="sign" onclick="ints('+','sign1')">+</button>
+            </div>
+        </div>
+    </section>
+    <script>
+        currentInput = '';
+        currentOperation = '';
+        previousInput = '';
+        function int(value, id) {
+            const input = document.getElementById(id);
+            input.value += value;
+        }
+        function ints(number) {
+            if (sign1.value !== '') {
+                previousInput += number;
+                number2.value = number;
+            }
+            else {
+                currentInput += number;
+                number1.value = number;
+            }
+        }
+        function val(element) {
+            previousInput += element;
+            enter.value = element;
+        }
+        function sym(symbol) {
+            currentOperation = symbol;
+            operator.value = currentOperation;
+            if (previousInput === '') return;
+            previousInput = currentInput;
+        }
+        function perform(inputid, outputid) {
+            const input = document.getElementById(inputid);
+            const result = eval(input.value);
+            if (outputid) {
+                document.getElementById(outputid).value = result;
+            }
+            else {
+                input.value = result;
+            }
+            const number1 = document.getElementById("number1");
+            const sign1 = document.getElementById("sign1");
+            const number2 = document.getElementById("number2");
+            const final = document.getElementById("finalresult");
+            if (number1 && sign1 && number2 && final) {
+                const expression = number1.value + sign1.value + number2.value;
+                final.value = eval(expression);
+            }
+            else {
+                final.value = error;
+            }
+            const enter = document.getElementById("enter");
+            const operator = document.getElementById("operator");
+            const view = document.getElementById("display");
+            if (enter && operator && view) {
+                const solve = enter.value + operator.value + enter.value;
+                view.value = eval(solve);
+            }
+            else {
+                view.value = error;
+            }
+        }
+    </script>
+</body>
+</html>

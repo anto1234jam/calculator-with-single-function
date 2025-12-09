@@ -1,0 +1,65 @@
+.calculator{
+    border: 2px solid black;
+    background-color: black;
+    border-radius: 5px;  
+    height: 330px;
+    width: 280px;   
+}
+.calculatornew{
+     border: 2px solid black;
+    background-color: black;
+    border-radius: 5px;  
+    height: 380px;
+    width: 280px;  
+}
+.partnew{
+    padding-left: 20px;
+}
+body{
+    display: flex;
+    justify-content: center;
+}
+.value{
+    height: 20px;
+    width: 225px;
+    padding: 20px 5px;
+    text-align: end;
+}
+.button{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 10px;
+    padding: 20px 20px;
+}
+.box{
+    padding: 10px 20px;
+    padding-bottom: 30px;
+}
+.inputbox{
+    height: 20px;
+    width: 225px;
+    text-align: end;
+}
+.input{
+    padding: 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.equal{
+    background-color: blue;
+    color: white;
+    border-radius: 5px;
+}
+.digit{
+    background-color: white;
+    color: black;
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+.sign{
+    background-color: aqua;
+    color: black;
+    border-radius: 5px;
+    padding: 0px 20px;
+}
